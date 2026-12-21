@@ -10,7 +10,7 @@ The zTTS series splits every TTS backend into an independently downloadable, run
 - Kokoro-82M v1.1 multilingual ONNX pack: 103 speakers, 24 kHz, Chinese/English/Japanese and more, CPU inference with no GPU required.
 - Standalone model downloader: `download_models.py` (Python standard library only) reads `config/models.json` and downloads 376 runtime files (406.8 MB) from `PassByYou888/tts-lf-kokoro`, with size verification, SHA256 verification and `.part` resume support.
 - Pascal client and CLI demo: `clients/pascal/` contains the Pascal units; `demos/pascal/_1510_ZTTS_Kokoro_CLI/ztTTS_Kokoro_demo_cli.lpr` is copied from `TTSPascal_Demo` and adapted into a 10-check single-backend self-test.
-- Verified on Windows x64: compiled with FPC 3.2.2; `_1510_ZTTS_Kokoro_CLI.exe --auto` returned 10/10 PASS on TestHost-5; a clean download from ModelScope verified 376/376 files with SHA256.
+- Verified on Windows x64: compiled with FPC 3.2.2; `_1510_ZTTS_Kokoro_CLI.exe --auto` returned 10/10 PASS on GPU 环境（CUDA）; a clean download from ModelScope verified 376/376 files with SHA256.
 
 ## Quick start (Windows x64)
 

@@ -10,7 +10,7 @@ zTTS 系列把每个 TTS 后端拆成一个可独立下载、独立运行、独�
 - Kokoro-82M v1.1 多语言 ONNX：103 个说话人，24 kHz，支持中文、英文、日文等；CPU 推理，无需 GPU。
 - 独立模型下载器：`download_models.py`（仅 Python 标准库）按 `config/models.json` 从 `PassByYou888/tts-lf-kokoro` 下载 376 个运行文件（406.8 MB），支持大小校验、SHA256 校验与断点续传占位文件。
 - Pascal 客户端与命令行 Demo：`clients/pascal/` 为客户端单元，`demos/pascal/_1510_ZTTS_Kokoro_CLI/ztTTS_Kokoro_demo_cli.lpr` 复制自 `TTSPascal_Demo` 的 Pascal 命令行示例并改编为单后端 10 项自检。
-- 实测验证：Windows x64 上 FPC 3.2.2 编译通过；`_1510_ZTTS_Kokoro_CLI.exe --auto` 在 TestHost-5 上 10/10 PASS；从空目录从 ModelScope 重新下载并校验 376/376 通过。
+- 实测验证：Windows x64 上 FPC 3.2.2 编译通过；`_1510_ZTTS_Kokoro_CLI.exe --auto` 在 GPU 环境（CUDA） 上 10/10 PASS；从空目录从 ModelScope 重新下载并校验 376/376 通过。
 
 ## 架构
 
@@ -96,7 +96,7 @@ $env:TTS_LF_PYTHON = '<Python>\python.exe'   # 可选：控制进程 Python，�
 
 `--auto` 自动拉起单引擎服务、执行 10 项检查并停止服务，结果写入 `demos\pascal\Binary\_1510_ZTTS_Kokoro_CLI_result.json` 与 `_run.log`。本次交付实测输出：`RESULT: 10/10 PASS`（exit 0）。
 
-## 实测记录（2026-12-22，TestHost-5，Windows x64 + 独立 NVIDIA GPU 环境，CPU 跑 Kokoro）
+## 实测记录（2026-12-22，GPU 环境（CUDA），Windows x64 + GPU 环境（CUDA） 环境，CPU 跑 Kokoro）
 
 - Pascal Demo 10/10 PASS：`service_ready`、`client_connect`、`info`、`list_engines`、`list_voices_kokoro`、`synth_kokoro`、`error_unknown_engine`、`error_empty_text`、`workers_ready`、`service_stopped`。
 - Kokoro 合成：默认中文语音 `voice=3`，示例文本合成 5.709 秒 WAV（24 kHz，274,078 字节），合成耗时 1.703 秒，RTF 0.298。

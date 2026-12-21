@@ -17,7 +17,7 @@ $env:TTS_LF_PYTHON = '<Python>\python.exe'
 
 - `--auto` 执行 10 项自检：`service_ready`、`client_connect`、`info`、`list_engines`、`list_voices_kokoro`、`synth_kokoro`、`error_unknown_engine`、`error_empty_text`、`workers_ready`、`service_stopped`。
 - 结果写入 `_1510_ZTTS_Kokoro_CLI_result.json` 与 `_1510_ZTTS_Kokoro_CLI_run.log`，WAV 输出到服务 `out_dir`。
-- 实测（2026-12-22，TestHost-5）：`RESULT: 10/10 PASS`，exit 0；证据在 `source-data/demo/`。
+- 实测（2026-12-22，GPU 环境（CUDA））：`RESULT: 10/10 PASS`，exit 0；证据在 `source-data/demo/`。
 
 ## 编译
 
