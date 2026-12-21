@@ -49,7 +49,7 @@
 ```
 
 ```json
-{"ok":true,"data":{"audio_path":"D:\\TTS_Lab\\out\\pascal_kokoro_demo.wav","engine":"kokoro","voice":"3","sample_rate":24000,"duration_s":5.709,"channels":1,"synth_s":1.703,"rtf":0.298,"speaker_id":3,"file_bytes":274078,"text_chars":35,"wall_ms":6935.8}}
+{"ok":true,"data":{"audio_path":"<tts-workspace>\out\pascal_kokoro_demo.wav","engine":"kokoro","voice":"3","sample_rate":24000,"duration_s":5.709,"channels":1,"synth_s":1.703,"rtf":0.298,"speaker_id":3,"file_bytes":274078,"text_chars":35,"wall_ms":6935.8}}
 ```
 
 ## 引擎配置（config/service.json）

@@ -9,7 +9,7 @@
 ## 已验证环境（L1）
 
 - **Windows x64 — 服务端**：Python 3.14.7 运行 `tts_lf_service.py --engines`、`--selftest --engine kokoro`，返回 `ok: true`；`--engines` 仅 1 个引擎 `kokoro`（python_ok=true、model_ok=true）。
-- **Windows x64 — Kokoro worker**：Python 3.11 + `sherpa-onnx==2.0.4` + numpy 2.4.6 + soundfile 0.14.0；模型 `kokoro-multi-lang-v1_1`；CPU 24 kHz；本次交付自检 28 字合成 3.277 秒 WAV、`synth_s=0.948`、RTF 0.289；Pascal Demo 合成 5.709 秒、`synth_s=1.703`、RTF 0.298（AIBASE5，2026-12-22）。
+- **Windows x64 — Kokoro worker**：Python 3.11 + `sherpa-onnx==2.0.4` + numpy 2.4.6 + soundfile 0.14.0；模型 `kokoro-multi-lang-v1_1`；CPU 24 kHz；本次交付自检 28 字合成 3.277 秒 WAV、`synth_s=0.948`、RTF 0.289；Pascal Demo 合成 5.709 秒、`synth_s=1.703`、RTF 0.298（TestHost-5，2026-12-22）。
 - **Windows x64 — Pascal demo（FPC 3.2.2）**：编译 exit 0；`_1510_ZTTS_Kokoro_CLI.exe --auto` 10/10 PASS，exit 0，覆盖服务拉起/附着、连接、`tts.info`、`tts.list_engines`、`tts.list_voices`、Kokoro 合成（RIFF/WAVE 校验）、未知引擎错误码、空文本错误码、worker ready、停止服务。证据在 `source-data/demo/`。
 - **任意系统 — 模型下载器**：`download_models.py` 仅用 Python 标准库；在 Windows x64 的全新空目录从 `PassByYou888/tts-lf-kokoro` 下载 376/376 文件 406.8 MB 并 SHA256 校验通过；`--check --hash` 通过。
 

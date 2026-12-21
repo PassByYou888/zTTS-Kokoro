@@ -2,7 +2,7 @@
 
 ## 已验证环境（L1 运行级）
 
-- 操作系统：Windows x64（Windows 11，AIBASE5，2026-12-22）。
+- 操作系统：Windows x64（Windows 11，TestHost-5，2026-12-22）。
 - 服务控制进程：Python 3.14.7（仅标准库 + 仓库 `vendor/lingofuse`）。
 - Kokoro worker：Python 3.11 虚拟环境，`sherpa-onnx==2.0.4`、`numpy==2.4.6`、`soundfile==0.14.0`（完整 19 项见 `requirements/engine-kokoro-py311.txt`）。
 - Pascal 客户端与 Demo：Lazarus 4.8 / FPC 3.2.2 `x86_64-win64/fpc.exe`。
@@ -46,29 +46,29 @@ powershell -ExecutionPolicy Bypass -File scripts\build_pascal_demo.ps1
 或手动执行：
 
 ```powershell
-& 'C:\lazarus\fpc\3.2.2\bin\x86_64-win64\fpc.exe' -Mdelphi `
+& '<Lazarus>\fpc\3.2.2\bin\x86_64-win64\fpc.exe' -Mdelphi `
   -Fu"<仓库>\clients\pascal" `
-  -Fu'X:\' `
-  -Fu'X:\LingoFuse\pascal' `
+  -Fu'<core-lib>' `
+  -Fu'<lingofuse-root>\pascal' `
   -FU"<仓库>\Temp\dcu" `
   -o"<仓库>\demos\pascal\Binary\_1510_ZTTS_Kokoro_CLI.exe" `
   "<仓库>\demos\pascal\_1510_ZTTS_Kokoro_CLI\ztTTS_Kokoro_demo_cli.lpr"
 ```
 
-- 若 Z 系核心 Pascal 单元不在 `X:\`，可改成 `C:\zc\rootlink` 与 `C:\zc\rootlink\LingoFuse\pascal` 等实际挂载路径。
+- 若 Z 系核心 Pascal 单元不在 `<core-lib>`，可改成 `<workspace>\rootlink` 与 `<workspace>\rootlink\LingoFuse\pascal` 等实际挂载路径。
 - 编译输出 exe 的 `Binary\` 目录需存在 4 个 LingoFuse 原生 DLL。
 
 ## 运行 Pascal Demo
 
 ```powershell
-$env:TTS_LF_PYTHON = 'C:\Python314\python.exe'
+$env:TTS_LF_PYTHON = '<Python>\python.exe'
 .\demos\pascal\Binary\_1510_ZTTS_Kokoro_CLI.exe --auto
 .\demos\pascal\Binary\_1510_ZTTS_Kokoro_CLI.exe --synth --engine=kokoro --text="你好，世界"
 ```
 
 - `--auto`：拉起服务、执行 10 项检查、停止服务；10/10 PASS 时退出码 0。
 - 结果写入 exe 同级的 `_1510_ZTTS_Kokoro_CLI_result.json` 与 `_1510_ZTTS_Kokoro_CLI_run.log`，WAV 默认在服务 `out_dir\pascal_kokoro_demo.wav`。
-- Demo 通过向上查找父目录或 `TTS_LF_ROOT` 找到仓库根目录的 `tts_lf_service.py`；`TTS_LF_PYTHON` 指定控制进程 Python，未设置时尝试 `C:\Python314\python.exe` 等候选。
+- Demo 通过向上查找父目录或 `TTS_LF_ROOT` 找到仓库根目录的 `tts_lf_service.py`；`TTS_LF_PYTHON` 指定控制进程 Python，未设置时尝试 `<Python>\python.exe` 等候选。
 
 ## 服务启动脚本
 

@@ -9,15 +9,15 @@
 ## 用法
 
 ```powershell
-$env:TTS_LAB_ROOT = 'D:\TTS_Lab'      # 示例：已有模型与 venv 的数据根目录
-$env:TTS_LF_PYTHON = 'C:\Python314\python.exe'
+$env:TTS_LAB_ROOT = '<tts-workspace>'      # 示例：已有模型与 venv 的数据根目录
+$env:TTS_LF_PYTHON = '<Python>\python.exe'
 .\_1510_ZTTS_Kokoro_CLI.exe --auto
 .\_1510_ZTTS_Kokoro_CLI.exe --synth --engine=kokoro --text="你好，世界"
 ```
 
 - `--auto` 执行 10 项自检：`service_ready`、`client_connect`、`info`、`list_engines`、`list_voices_kokoro`、`synth_kokoro`、`error_unknown_engine`、`error_empty_text`、`workers_ready`、`service_stopped`。
 - 结果写入 `_1510_ZTTS_Kokoro_CLI_result.json` 与 `_1510_ZTTS_Kokoro_CLI_run.log`，WAV 输出到服务 `out_dir`。
-- 实测（2026-12-22，AIBASE5）：`RESULT: 10/10 PASS`，exit 0；证据在 `source-data/demo/`。
+- 实测（2026-12-22，TestHost-5）：`RESULT: 10/10 PASS`，exit 0；证据在 `source-data/demo/`。
 
 ## 编译
 

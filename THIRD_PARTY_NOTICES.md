@@ -4,7 +4,7 @@ zTTS-Kokoro 自有代码与文档（`tts_lf_service.py`、`src/ttslf/`、`client
 
 ## 1. 随仓库包含的第三方源码
 
-- **LingoFuse Python 绑定 `vendor/lingofuse/`**：来源 LingoFuse 项目（作者 `X:\LingoFuse\py\lingofuse`），许可 MIT（Copyright (c) 2026 老张），仅 Python 源码，供服务进程调用 LingoFuse 原生 DLL；未修改。许可证原文见 `LICENSES/lingofuse-MIT.txt`。
+- **LingoFuse Python 绑定 `vendor/lingofuse/`**：来源 LingoFuse 项目（作者 `<lingofuse-root>\py\lingofuse`），许可 MIT（Copyright (c) 2026 老张），仅 Python 源码，供服务进程调用 LingoFuse 原生 DLL；未修改。许可证原文见 `LICENSES/lingofuse-MIT.txt`。
 - **Pascal 侧 LingoFuse 绑定 `clients/pascal/lingofuse_import.pas`、`lingofuse_helper.pas`**：同上，MIT。
 - **Pascal 客户端与 Demo 单元 `clients/pascal/TTS.*.pas` 与 `demos/pascal/_1510_ZTTS_Kokoro_CLI/ztTTS_Kokoro_demo_cli.lpr`**：来自本项目的 TTS-LF / TTSPascal_Demo（Apache-2.0，作者），已按单后端 Kokoro 改编（去掉 MeloTTS 与 8 引擎断言，改为 10 项单引擎检查，demo 编号 1510）。
 
