@@ -1,0 +1,46 @@
+# zTTS-Kokoro
+
+**Standalone single-backend text-to-speech (TTS) project: Kokoro-82M v1.1 multilingual ONNX (sherpa-onnx, CPU) + LingoFuse service + Pascal client and CLI demo.**
+
+The zTTS series splits every TTS backend into an independently downloadable, runnable and publishable open-source project. This is project 1 of the series: `zTTS-Kokoro`, containing only the Kokoro backend. By default it downloads its model from the independent ModelScope repository `PassByYou888/tts-lf-kokoro`.
+
+## Features
+
+- Single-engine Python service: `tts_lf_service.py` exposes App `TTS` (endpoint `ipc:tts`) over LingoFuse and registers only the `kokoro` engine.
+- Kokoro-82M v1.1 multilingual ONNX pack: 103 speakers, 24 kHz, Chinese/English/Japanese and more, CPU inference with no GPU required.
+- Standalone model downloader: `download_models.py` (Python standard library only) reads `config/models.json` and downloads 376 runtime files (406.8 MB) from `PassByYou888/tts-lf-kokoro`, with size verification, SHA256 verification and `.part` resume support.
+- Pascal client and CLI demo: `clients/pascal/` contains the Pascal units; `demos/pascal/_1510_ZTTS_Kokoro_CLI/ztTTS_Kokoro_demo_cli.lpr` is copied from `TTSPascal_Demo` and adapted into a 10-check single-backend self-test.
+- Verified on Windows x64: compiled with FPC 3.2.2; `_1510_ZTTS_Kokoro_CLI.exe --auto` returned 10/10 PASS on AIBASE5; a clean download from ModelScope verified 376/376 files with SHA256.
+
+## Quick start (Windows x64)
+
+```powershell
+cd <repo>
+$env:TTS_LAB_ROOT = (Join-Path (Get-Location) 'data')
+python scripts\download_models.py --hash
+python scripts\download_models.py --check --hash
+python -m venv "$env:TTS_LAB_ROOT\envs\sherpa"
+& "$env:TTS_LAB_ROOT\envs\sherpa\Scripts\python.exe" -m pip install -r requirements\engine-kokoro-py311.txt
+python -X utf8 tts_lf_service.py --selftest --engine kokoro --text "Hello from zTTS-Kokoro."
+powershell -ExecutionPolicy Bypass -File scripts\fetch_runtime.ps1 -Source X:\LingoFuse\Binary
+powershell -ExecutionPolicy Bypass -File scripts\build_pascal_demo.ps1
+$env:TTS_LF_PYTHON = 'C:\Python314\python.exe'
+.\demos\pascal\Binary\_1510_ZTTS_Kokoro_CLI.exe --auto
+```
+
+- Control process: any Python 3.10+ (tested with 3.14.7), standard library only plus the vendored `vendor/lingofuse`.
+- Worker: Python 3.11 virtual environment with `requirements/engine-kokoro-py311.txt` (`sherpa-onnx==2.0.4`, numpy 2.4.6, soundfile 0.14.0).
+- Build chain: Lazarus 4.8 / FPC 3.2.2, Z core Pascal units, LingoFuse Pascal bindings; four LingoFuse native DLLs are fetched by script and ignored by Git.
+- Expected demo result: `RESULT: 10/10 PASS`, with result JSON/log written next to the exe. Evidence lives under `source-data/`.
+
+## Model and upstream
+
+- Model: Kokoro-82M v1.1 multilingual ONNX pack (`kokoro-multi-lang-v1_1.tar.bz2` from k2-fsa/sherpa-onnx releases). Upstream: https://github.com/hexgrad/kokoro and https://github.com/k2-fsa/sherpa-onnx . License: Apache-2.0 (espeak-ng data is GPL-3.0).
+- ModelScope mirror used by default: https://www.modelscope.cn/models/PassByYou888/tts-lf-kokoro
+- Model weights and LingoFuse native DLLs are not distributed in Git.
+
+## Scope and license
+
+- Verified only on Windows x64; Linux, macOS and ARM are untested.
+- Single backend only (Kokoro via sherpa-onnx CPU); CLI demo only, no GUI.
+- Project code and docs are Apache-2.0 (see `LICENSE`); third-party notices are in `THIRD_PARTY_NOTICES.md` and `LICENSES/`.

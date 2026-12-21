@@ -1,0 +1,13 @@
+demo exe dir: U:\zTTS-Kokoro\demos\pascal\Binary
+service config: python=C:\Python314\python.exe script=U:\zTTS-Kokoro\tts_lf_service.py
+service search: script found: U:\zTTS-Kokoro\tts_lf_service.py | python found: C:\Python314\python.exe
+[PASS] service_ready - TTS service ready: zTTS-Kokoro 0.1.0  app=TTS  default=kokoro  engines=1  ready=0  synth=0  fail=0
+[PASS] client_connect - endpoint=ipc:tts
+[PASS] info - zTTS-Kokoro 0.1.0  app=TTS  default=kokoro  engines=1  ready=0  synth=0  fail=0
+[PASS] list_engines - count=1 default=kokoro kokoro=stopped
+[PASS] list_voices_kokoro - count=3 default=3
+[PASS] synth_kokoro - [kokoro voice=3] D:\TTS_Lab\out\pascal_kokoro_demo.wav  5.71s @24000Hz  synth=1.74s rtf=0.30  file=274294B
+[PASS] error_unknown_engine - code=UNKNOWN_ENGINE msg=unknown engine 'no_such_engine' (known: kokoro)
+[PASS] error_empty_text - code=TEXT_EMPTY msg=params.text must be a non-empty string
+[PASS] workers_ready - kokoro=ready ready_total=1
+[PASS] service_stopped - service stopped

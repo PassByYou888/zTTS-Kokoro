@@ -1,0 +1,39 @@
+# zTTS-Kokoro - LLM/agent digest
+
+Purpose: standalone single-backend TTS project for Kokoro-82M v1.1 multilingual ONNX (sherpa-onnx, CPU) using a LingoFuse service (App TTS, endpoint ipc:tts) and a Pascal CLI demo.
+
+Primary files:
+- tts_lf_service.py: service entry (--info, --engines, --selftest --engine kokoro, resident server).
+- src/ttslf/: config.py, engine.py, lfbridge.py, proto.py, workers/kokoro_sherpa.py, workers/worker_main.py.
+- config/models.json: single model "kokoro" (376 runtime files, sizes, SHA256) from ModelScope PassByYou888/tts-lf-kokoro.
+- config/service.json: single engine "kokoro"; data root via TTS_LAB_ROOT or <repo>/data.
+- download_models.py / scripts/download_models.py: stdlib model downloader and verifier (--check, --hash, --dest, --force).
+- scripts/build_pascal_demo.ps1: FPC 3.2.2 build script for the demo.
+- scripts/fetch_runtime.ps1: copies the 4 LingoFuse native DLLs into deploy/ (not tracked).
+- clients/pascal/: TTS.*.pas client library and LingoFuse Pascal bindings.
+- demos/pascal/_1510_ZTTS_Kokoro_CLI/ztTTS_Kokoro_demo_cli.lpr: 10-check CLI demo.
+- source-data/demo/: real run result JSON, run log, WAV.
+- source-data/download_test.log: real clean ModelScope download + SHA256 check log.
+
+Quick commands:
+1. set TTS_LAB_ROOT=<repo>\data (or an existing data root with models and envs).
+2. python scripts\download_models.py --hash
+3. create data\envs\sherpa venv; pip install -r requirements\engine-kokoro-py311.txt
+4. python -X utf8 tts_lf_service.py --selftest --engine kokoro --text "你好，世界"
+5. powershell -File scripts\fetch_runtime.ps1 -Source X:\LingoFuse\Binary
+6. powershell -File scripts\build_pascal_demo.ps1
+7. demos\pascal\Binary\_1510_ZTTS_Kokoro_CLI.exe --auto
+
+Verified facts (2026-12-22):
+- FPC 3.2.2 x64 compile: exit 0.
+- Pascal demo --auto: 10/10 PASS, exit 0, synth 5.709 s WAV @24 kHz, synth_s 1.703, RTF 0.298.
+- Model clean download from PassByYou888/tts-lf-kokoro: 376/376 files, 406.8 MB, SHA256 pass; local check 376/376 pass.
+
+Boundaries:
+- Only Windows x64 tested; only Kokoro backend; no GUI; no model weights or DLLs in Git.
+- Own code: Apache-2.0. Third-party: Kokoro/sherpa-onnx Apache-2.0, LingoFuse MIT, espeak-ng data GPL-3.0.
+- Derived from TTS-LF 0.1.0 single-backend subset; Pascal demo copied from TTSPascal_Demo and adapted.
+
+Related:
+- ModelScope: https://www.modelscope.cn/models/PassByYou888/tts-lf-kokoro
+- Upstream: https://github.com/hexgrad/kokoro , https://github.com/k2-fsa/sherpa-onnx

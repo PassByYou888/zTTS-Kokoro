@@ -1,0 +1,122 @@
+# zTTS-Kokoro
+
+**独立单后端文本转语音（TTS）项目：Kokoro-82M v1.1 多语言 ONNX（sherpa-onnx，CPU）+ LingoFuse 服务 + Pascal 客户端与命令行 Demo。**
+
+zTTS 系列把每个 TTS 后端拆成一个可独立下载、独立运行、独立发布的开源项目。本仓库是系列第 1 个：`zTTS-Kokoro`，只包含 Kokoro 一个后端，默认从独立 ModelScope 仓库 `PassByYou888/tts-lf-kokoro` 下载模型，不依赖多引擎合集。
+
+## 功能概览
+
+- 单引擎 Python 服务：`tts_lf_service.py` 通过 LingoFuse 暴露 App `TTS`（端点 `ipc:tts`），只注册 `kokoro` 一个引擎，模型加载与合成都由 `src/ttslf/workers/kokoro_sherpa.py` 完成。
+- Kokoro-82M v1.1 多语言 ONNX：103 个说话人，24 kHz，支持中文、英文、日文等；CPU 推理，无需 GPU。
+- 独立模型下载器：`download_models.py`（仅 Python 标准库）按 `config/models.json` 从 `PassByYou888/tts-lf-kokoro` 下载 376 个运行文件（406.8 MB），支持大小校验、SHA256 校验与断点续传占位文件。
+- Pascal 客户端与命令行 Demo：`clients/pascal/` 为客户端单元，`demos/pascal/_1510_ZTTS_Kokoro_CLI/ztTTS_Kokoro_demo_cli.lpr` 复制自 `TTSPascal_Demo` 的 Pascal 命令行示例并改编为单后端 10 项自检。
+- 实测验证：Windows x64 上 FPC 3.2.2 编译通过；`_1510_ZTTS_Kokoro_CLI.exe --auto` 在 AIBASE5 上 10/10 PASS；从空目录从 ModelScope 重新下载并校验 376/376 通过。
+
+## 架构
+
+```mermaid
+flowchart LR
+  A["Pascal Demo (_1510_ZTTS_Kokoro_CLI.exe)"] -->|"LingoFuse ipc:tts (App TTS)"| B["tts_lf_service.py (Python 控制进程)"]
+  B --> C["worker: kokoro_sherpa.py (独立 venv + sherpa-onnx, CPU)"]
+  C --> D["Kokoro-82M v1.1 ONNX 模型 (data/models/kokoro/kokoro-multi-lang-v1_1)"]
+  D --> E["WAV 输出 (out/pascal_kokoro_demo.wav)"]
+```
+
+## 目录结构
+
+- `tts_lf_service.py`：服务入口（`--info`、`--engines`、`--selftest --engine kokoro`、常驻服务）。
+- `src/ttslf/`：服务配置、引擎管理、LingoFuse 传输、协议与唯一 worker `workers/kokoro_sherpa.py`。
+- `config/models.json`：唯一模型 `kokoro` 的清单（376 个运行文件 + 大小 + SHA256，来源 `PassByYou888/tts-lf-kokoro`）。
+- `config/service.json`：唯一引擎 `kokoro` 的服务配置。
+- `download_models.py`、`scripts/download_models.py`：模型下载与校验。
+- `vendor/lingofuse/`：LingoFuse Python 绑定（MIT，供服务进程调用原生 DLL）。
+- `clients/pascal/`：Pascal 客户端单元（`TTS.Client.pas`、`TTS.Service.Manager.pas` 等 7 个单元与 LingoFuse 绑定）。
+- `demos/pascal/_1510_ZTTS_Kokoro_CLI/`：复制自 `TTSPascal_Demo` 并改编的 Pascal 命令行 Demo 源码。
+- `demos/pascal/Binary/`：编译产物与运行证据（exe、dll 由 `.gitignore` 忽略，结果 JSON/日志/WAV 存入 `source-data/demo/`）。
+- `source-data/`：真实运行的证据（Pascal Demo 结果、下载日志）。
+- `docs/`：使用说明与接口文档。
+- `LICENSES/`、`THIRD_PARTY_NOTICES.md`、`LICENSE`：许可证与第三方声明。
+
+## 快速开始（Windows x64）
+
+### 1. 准备数据根目录
+
+服务端用 `TTS_LAB_ROOT` 指定数据根目录（模型、engine venv、输出目录都在它下面）。不设置时默认是 `<仓库>\data`。下面以仓库内 `data` 为例：
+
+```powershell
+cd <仓库目录>
+$env:TTS_LAB_ROOT = (Join-Path (Get-Location) 'data')
+```
+
+### 2. 下载并校验模型（默认独立 ModelScope 仓库）
+
+```powershell
+python scripts\download_models.py --hash
+python scripts\download_models.py --check --hash
+```
+
+预期：`模型完整 1 / 1，缺失文件 0，异常文件 0`，模型落在 `%TTS_LAB_ROOT%\models\kokoro\kokoro-multi-lang-v1_1`。如果已有模型，可直接把 `TTS_LAB_ROOT` 指向已有数据根（例如作者机器 `D:\TTS_Lab`）后 `--check --hash`。
+
+### 3. 准备 worker 的 Python 3.11 环境
+
+```powershell
+python -m venv "%TTS_LAB_ROOT%\envs\sherpa"
+& "%TTS_LAB_ROOT%\envs\sherpa\Scripts\python.exe" -m pip install -r requirements\engine-kokoro-py311.txt
+```
+
+`config\service.json` 里该引擎的 `python` 默认指向 `${TTS_LAB_ROOT}\envs\sherpa\Scripts\python.exe`，也可自行修改。
+
+### 4. 运行服务自检
+
+控制进程只需要 Python 标准库（实测 Python 3.14.7）：
+
+```powershell
+python -X utf8 tts_lf_service.py --engines
+python -X utf8 tts_lf_service.py --selftest --engine kokoro --text "你好，世界，这是 zTTS-Kokoro 自检。"
+```
+
+### 5. 准备 LingoFuse 原生 DLL 并编译 Pascal Demo
+
+Pascal 端需要 4 个 LingoFuse 原生 DLL（`LingoFuse64.dll`、`z_ipc_64.dll`、`mimalloc64.dll`、`mimalloc-redirect.dll`），不随 Git 仓库分发：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\fetch_runtime.ps1 -Source X:\LingoFuse\Binary
+powershell -ExecutionPolicy Bypass -File scripts\build_pascal_demo.ps1
+```
+
+编译需要 Lazarus 4.8 / FPC 3.2.2（`C:\lazarus\fpc\3.2.2\bin\x86_64-win64\fpc.exe`）、Z 系核心库 Pascal 单元（`X:\` 或 `C:\zc\rootlink`）以及 LingoFuse Pascal 绑定（`X:\LingoFuse\pascal` 或 `C:\zc\rootlink\LingoFuse\pascal`）。
+
+### 6. 运行 Pascal Demo
+
+```powershell
+$env:TTS_LF_PYTHON = 'C:\Python314\python.exe'   # 可选：控制进程 Python，默认会尝试 C:\Python314\python.exe 等
+.\demos\pascal\Binary\_1510_ZTTS_Kokoro_CLI.exe --auto
+.\demos\pascal\Binary\_1510_ZTTS_Kokoro_CLI.exe --synth --engine=kokoro --text="你好，世界"
+```
+
+`--auto` 自动拉起单引擎服务、执行 10 项检查并停止服务，结果写入 `demos\pascal\Binary\_1510_ZTTS_Kokoro_CLI_result.json` 与 `_run.log`。本次交付实测输出：`RESULT: 10/10 PASS`（exit 0）。
+
+## 实测记录（2026-12-22，AIBASE5，Windows x64 + Tesla P40 24GB 环境，CPU 跑 Kokoro）
+
+- Pascal Demo 10/10 PASS：`service_ready`、`client_connect`、`info`、`list_engines`、`list_voices_kokoro`、`synth_kokoro`、`error_unknown_engine`、`error_empty_text`、`workers_ready`、`service_stopped`。
+- Kokoro 合成：默认中文语音 `voice=3`，示例文本合成 5.709 秒 WAV（24 kHz，274,078 字节），合成耗时 1.703 秒，RTF 0.298。
+- 模型下载：从 `PassByYou888/tts-lf-kokoro` 在全新空目录下载 376/376 文件（406.8 MB）并 SHA256 全通过。
+- 证据文件：`source-data/demo/_1510_ZTTS_Kokoro_CLI_result.json`、`source-data/demo/_1510_ZTTS_Kokoro_CLI_run.log`、`source-data/demo/pascal_kokoro_demo.wav`、`source-data/download_test.log`。
+
+## 模型与上游
+
+- 模型：Kokoro-82M v1.1 多语言 ONNX（sherpa-onnx 发行包 `kokoro-multi-lang-v1_1.tar.bz2`）；上游代码 https://github.com/hexgrad/kokoro 与 https://github.com/k2-fsa/sherpa-onnx ；许可 Apache-2.0（espeak-ng 数据为 GPL-3.0，随包分发，见 `THIRD_PARTY_NOTICES.md`）。
+- 独立 ModelScope 仓库：https://www.modelscope.cn/models/PassByYou888/tts-lf-kokoro （本仓库默认下载源；仅作收集与国内镜像，不主张对第三方模型权重的新增版权）。
+- 本仓库由 TTS-LF 的单后端运行部件拆分而来（TTS-LF 版本 0.1.0），仅保留 Kokoro 所需服务、worker、模型清单与配置；Pascal Demo 源码复制自作者的 `TTSPascal_Demo` 并按单后端改写。
+
+## 已知范围
+
+- 仅 Windows x64 上实测；Linux/macOS/ARM 未验证。
+- 仅 Kokoro（sherpa-onnx CPU）一个后端；不包含其它 TTS 引擎。
+- 无图形界面；Demo 为命令行程序，没有 GUI 截图。
+- 本项目不随 Git 分发模型权重和 LingoFuse 原生 DLL。
+
+## 许可证
+
+- 本仓库自有代码与文档：Apache-2.0，见 `LICENSE`。
+- 第三方源码、模型权重与依赖许可：见 `THIRD_PARTY_NOTICES.md` 与 `LICENSES/`。
