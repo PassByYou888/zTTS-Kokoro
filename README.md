@@ -6,6 +6,8 @@
 
 zTTS 系列把每个 TTS 后端拆成一个可独立下载、独立运行、独立发布的开源项目。本仓库是系列第 1 个：`zTTS-Kokoro`，只包含 Kokoro 一个后端，默认从独立 ModelScope 仓库 `PassByYou888/tts-lf-kokoro` 下载模型，不依赖多引擎合集。
 
+---
+
 ## 功能概览
 
 - 单引擎 Python 服务：`tts_lf_service.py` 通过 LingoFuse 暴露 App `TTS`（端点 `ipc:tts`），只注册 `kokoro` 一个引擎，模型加载与合成都由 `src/ttslf/workers/kokoro_sherpa.py` 完成。
@@ -13,6 +15,8 @@ zTTS 系列把每个 TTS 后端拆成一个可独立下载、独立运行、独�
 - 独立模型下载器：`download_models.py`（仅 Python 标准库）按 `config/models.json` 从 `PassByYou888/tts-lf-kokoro` 下载 376 个运行文件（406.8 MB），支持大小校验、SHA256 校验与断点续传占位文件。
 - Pascal 客户端与命令行 Demo：`clients/pascal/` 为客户端单元，`demos/pascal/_1510_ZTTS_Kokoro_CLI/ztTTS_Kokoro_demo_cli.lpr` 复制自 `TTSPascal_Demo` 的 Pascal 命令行示例并改编为单后端 10 项自检。
 - 实测验证：Windows x64 上 FPC 3.2.2 编译通过；`_1510_ZTTS_Kokoro_CLI.exe --auto` 在 GPU 环境（CUDA） 上 10/10 PASS；从空目录从 ModelScope 重新下载并校验 376/376 通过。
+
+---
 
 ## 架构
 
@@ -23,6 +27,8 @@ flowchart LR
   C --> D["Kokoro-82M v1.1 ONNX 模型 (data/models/kokoro/kokoro-multi-lang-v1_1)"]
   D --> E["WAV 输出 (out/pascal_kokoro_demo.wav)"]
 ```
+
+---
 
 ## 目录结构
 
@@ -38,6 +44,8 @@ flowchart LR
 - `source-data/`：真实运行的证据（Pascal Demo 结果、下载日志）。
 - `docs/`：使用说明与接口文档。
 - `LICENSES/`、`THIRD_PARTY_NOTICES.md`、`LICENSE`：许可证与第三方声明。
+
+---
 
 ## 快速开始（Windows x64）
 
@@ -98,6 +106,8 @@ $env:TTS_LF_PYTHON = '<Python>\python.exe'   # 可选：控制进程 Python，�
 
 `--auto` 自动拉起单引擎服务、执行 10 项检查并停止服务，结果写入 `demos\pascal\Binary\_1510_ZTTS_Kokoro_CLI_result.json` 与 `_run.log`。本次交付实测输出：`RESULT: 10/10 PASS`（exit 0）。
 
+---
+
 ## 实测记录（2026-12-22，GPU 环境（CUDA），Windows x64 + GPU 环境（CUDA） 环境，CPU 跑 Kokoro）
 
 - Pascal Demo 10/10 PASS：`service_ready`、`client_connect`、`info`、`list_engines`、`list_voices_kokoro`、`synth_kokoro`、`error_unknown_engine`、`error_empty_text`、`workers_ready`、`service_stopped`。
@@ -105,11 +115,15 @@ $env:TTS_LF_PYTHON = '<Python>\python.exe'   # 可选：控制进程 Python，�
 - 模型下载：从 `PassByYou888/tts-lf-kokoro` 在全新空目录下载 376/376 文件（406.8 MB）并 SHA256 全通过。
 - 证据文件：`source-data/demo/_1510_ZTTS_Kokoro_CLI_result.json`、`source-data/demo/_1510_ZTTS_Kokoro_CLI_run.log`、`source-data/demo/pascal_kokoro_demo.wav`、`source-data/download_test.log`。
 
+---
+
 ## 模型与上游
 
 - 模型：Kokoro-82M v1.1 多语言 ONNX（sherpa-onnx 发行包 `kokoro-multi-lang-v1_1.tar.bz2`）；上游代码 https://github.com/hexgrad/kokoro 与 https://github.com/k2-fsa/sherpa-onnx ；许可 Apache-2.0（espeak-ng 数据为 GPL-3.0，随包分发，见 `THIRD_PARTY_NOTICES.md`）。
 - 独立 ModelScope 仓库：https://www.modelscope.cn/models/PassByYou888/tts-lf-kokoro （本仓库默认下载源；仅作收集与国内镜像，不主张对第三方模型权重的新增版权）。
 - 本仓库由 TTS-LF 的单后端运行部件拆分而来（TTS-LF 版本 0.1.0），仅保留 Kokoro 所需服务、worker、模型清单与配置；Pascal Demo 源码复制自作者的 `TTSPascal_Demo` 并按单后端改写。
+
+---
 
 ## 已知范围
 
@@ -118,10 +132,18 @@ $env:TTS_LF_PYTHON = '<Python>\python.exe'   # 可选：控制进程 Python，�
 - 无图形界面；Demo 为命令行程序，没有 GUI 截图。
 - 本项目不随 Git 分发模型权重和 LingoFuse 原生 DLL。
 
+---
+
 ## 许可证
 
 - 本仓库自有代码与文档：Apache-2.0，见 `LICENSE`。
 - 第三方源码、模型权重与依赖许可：见 `THIRD_PARTY_NOTICES.md` 与 `LICENSES/`。
+
+---
+
+## 项目依赖关系
+
+- 本仓库为独立项目，未声明对其他同系列仓库的强制依赖；构建与运行所需的工具链、第三方组件与模型等条件见上文对应章节。
 
 ---
 
@@ -132,6 +154,8 @@ $env:TTS_LF_PYTHON = '<Python>\python.exe'   # 可选：控制进程 Python，�
 - 音频编解码与语音体系（S16）
 - 跨语言 RPC 与分布式体系（S07）
 - AI 体系（S17）
+
+---
 
 ## 代码量统计
 
@@ -154,3 +178,9 @@ $env:TTS_LF_PYTHON = '<Python>\python.exe'   # 可选：控制进程 Python，�
 - DeepSeek（deepseek-v4-pro 白天价）：约 ¥140（$19.73）
 - Claude（Claude Sonnet 5.5/5.6）：约 ¥301（$42.44）
 - GPT（GPT-6.2 Sol）：约 ¥301（$42.44）
+
+---
+
+## 关于作者
+
+**老张（QQ: 600585）** — 独立开发者（PassByYou888），长期维护 Z 系开源项目。项目与反馈：<https://github.com/PassByYou888>。
