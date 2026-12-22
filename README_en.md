@@ -44,3 +44,21 @@ $env:TTS_LF_PYTHON = '<Python>\python.exe'
 - Verified only on Windows x64; Linux, macOS and ARM are untested.
 - Single backend only (Kokoro via sherpa-onnx CPU); CLI demo only, no GUI.
 - Project code and docs are Apache-2.0 (see `LICENSE`); third-party notices are in `THIRD_PARTY_NOTICES.md` and `LICENSES/`.
+
+---
+
+## Technology Systems
+
+Classified by source files:
+
+- Audio Codec & Speech (S16)
+- Cross-Language RPC & Distributed Systems (S07)
+- AI (S17)
+
+## Code Statistics
+
+- Code lines (non-empty, non-comment): 23,723
+- Physical lines: 31,049
+- Code files: 66
+- Language breakdown: Python 18,384 (77.5%); Pascal 5,182 (21.8%); Shell/Bat/PS 157 (0.7%)
+- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
