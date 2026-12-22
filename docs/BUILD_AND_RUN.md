@@ -43,6 +43,8 @@ python -X utf8 tts_lf_service.py --selftest --engine kokoro --text "你好，这
 powershell -ExecutionPolicy Bypass -File scripts\build_pascal_demo.ps1
 ```
 
+> Pascal Make：工程文件由 `demos\pascal\pmmake.pms` 生成/矫正，也可用 `pmmake demos\pascal\pmmake.pms --build --mode=Release` 驱动构建（Z 核心单元需在 FPC 全局路径中）。
+
 或手动执行：
 
 ```powershell

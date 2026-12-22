@@ -94,6 +94,8 @@ powershell -ExecutionPolicy Bypass -File scripts\fetch_runtime.ps1 -Source <ling
 powershell -ExecutionPolicy Bypass -File scripts\build_pascal_demo.ps1
 ```
 
+> Pascal Make：工程文件由 `demos\pascal\pmmake.pms` 生成/矫正，也可用 `pmmake demos\pascal\pmmake.pms --build --mode=Release` 驱动构建（Z 核心单元需在 FPC 全局路径中）。
+
 编译需要 Lazarus 4.8 / FPC 3.2.2（`<Lazarus>\fpc\3.2.2\bin\x86_64-win64\fpc.exe`）、Z 系核心库 Pascal 单元（`<core-lib>` 或 `<workspace>\rootlink`）以及 LingoFuse Pascal 绑定（`<lingofuse-root>\pascal` 或 `<workspace>\rootlink\LingoFuse\pascal`）。
 
 ### 6. 运行 Pascal Demo
