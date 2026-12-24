@@ -130,15 +130,18 @@ $env:TTS_LF_PYTHON = '<Python>\python.exe'   # 可选：控制进程 Python，�
 
 ---
 
-## Lazarus GUI 演示（5 个）
+## Lazarus GUI 演示（8 个 · 差异化主题）
 
-除命令行 Demo 外，本仓库提供 5 个 Lazarus + FPC（LCL）原生 Windows GUI Demo，全部走统一的 LingoFuse `ipc:tts` 协议：
+除命令行 Demo 外，本仓库提供 8 个 Lazarus + FPC（LCL）原生 Windows GUI Demo，统一主题为 **Kokoro Storybook**，全部走同一个 LingoFuse `ipc:tts` 端点：
 
-- `_1600_ZTTS_Kokoro_Studio`（单句语音工作台）：在线单句语音合成工作台：输入文本、选择音色、拖动语速，点击合成并试听、播放、打开输出目录。
-- `_1601_ZTTS_Kokoro_Presets`（场景预设配音台）：6 个内置配音场景（产品发布、科技快讯、睡前故事、短视频开场、客服问候、教学片段），切换场景自动填充可编辑文案，一键生成。
-- `_1602_ZTTS_Kokoro_Batch`（批量朗读台）：多行批量合成：每行文本生成一个独立 WAV，右侧实时显示任务队列与日志。
-- `_1603_ZTTS_Kokoro_Voices`（音色试听室）：列出引擎全部可用音色（标记默认音色），逐个试听并显示音色/服务详情。
-- `_1604_ZTTS_Kokoro_Diag`（服务诊断台）：对仓库 LingoFuse 服务做 8 项端到端自检（service_ready、client_connect、ping、tts_info、engine_present、list_voices、synth_roundtrip、engine_ready）。
+- `_1600_ZTTS_Kokoro_Studio`（绘本朗读创作台 / Story Voice Desk）：【温润绘本声线 · 把每个章节读成一场小剧场】用途：Kokoro Storybook 主创作台，围绕 kokoro 单引擎完成一次可回放的语音合成。点击路径：1. 选音色并调节语速；2. 点击 [换一段示例] 或直接编辑文案；3. 点击 [开始合成]；4. 点击 [播放结果] 试听，右侧查看参数与日志。命令行 --auto 自动合成首条示例。
+- `_1601_ZTTS_Kokoro_Presets`（场景卡片架 / Scene Cards）：【温润绘本声线 · 把每个章节读成一场小剧场】用途：Kokoro Storybook 场景预设柜，一页看完 kokoro 适合的典型语气。点击路径：1. 左侧选择场景；2. 右侧修改文本并选音色、语速；3. 点击 [生成本地配音]；4. 点击 [播放上次结果] 回放。命令行 --auto 自动载入首个场景并生成。
+- `_1602_ZTTS_Kokoro_Batch`（章节朗读队列 / Chapter Queue）：【温润绘本声线 · 把每个章节读成一场小剧场】用途：Kokoro Storybook 批量朗读队列，演示 kokoro 逐行生成独立 WAV。点击路径：1. 左侧逐行输入文案；2. 选音色与语速；3. 点击 [开始批量合成]；4. 右侧查看队列状态与日志，完成后播放或打开目录。命令行 --auto 自动跑完示例队列。
+- `_1603_ZTTS_Kokoro_Voices`（旁白选角室 / Narrator Casting）：【温润绘本声线 · 把每个章节读成一场小剧场】用途：Kokoro Storybook 试音间，列出 kokoro 当前可用音色并逐条试听。点击路径：1. 左侧选择音色；2. 右侧修改试听样本；3. 点击 [试听所选音色]；4. 点击 [播放上次试听] 回放。命令行 --auto 选择默认音色完成一次试听。
+- `_1604_ZTTS_Kokoro_Diag`（引擎体检站 / Engine Health）：【温润绘本声线 · 把每个章节读成一场小剧场】用途：对 Kokoro Storybook 的 LingoFuse 服务做 8 项端到端体检。点击路径：1. 点击 [运行全部自检]；2. 左侧查看逐项 PASS/FAIL；3. 右侧查看服务信息；4. 可点击 [Ping 服务] 或 [复制诊断摘要]。命令行 --auto 自动完成 8 项检查并截图。
+- `_1640_ZTTS_Kokoro_Story`（故事分镜台 / Storyboard Sequencer）：【温润绘本声线 · 把每个章节读成一场小剧场】用途：Kokoro Storybook 分镜配音台，把长文案按场景拆成镜头逐条生成。点击路径：1. 左侧用 [Scene] 或空行分隔场景；2. 点击 [拆分分镜]；3. 选音色与语速；4. 点击 [渲染全部分镜]，右侧查看每镜状态。命令行 --auto 自动拆分并渲染 3 个示例分镜。
+- `_1641_ZTTS_Kokoro_PhrasePad`（台词积木板 / Phrase Palette）：【温润绘本声线 · 把每个章节读成一场小剧场】用途：Kokoro Storybook 台词积木板，把 kokoro 常用短句做成一键拼接的词块台。点击路径：1. 点击句子按钮把词块追加到编辑区；2. 继续手改文案；3. 选音色与语速；4. 点击 [合成当前段落] 后播放。命令行 --auto 自动拼接两块示例并完成合成。
+- `_1642_ZTTS_Kokoro_Teleprompter`（绘本提词器 / Cue Prompter）：【温润绘本声线 · 把每个章节读成一场小剧场】用途：Kokoro Storybook 大字提词器，用高对比大字找到播音节奏，再交给 kokoro 配音。点击路径：1. 左侧调整提词文本并查看字数与预计时长；2. 选音色与语速；3. 点击 [提示并合成]；4. 点击 [播放结果] 跟读比对。命令行 --auto 自动载入例稿并合成。
 
 全部窗体均为完整 `.lfm` 设计文件 + `.pas` 事件/业务代码成对实现（不在代码中批量创建标准控件），正文 >= 12pt，界面顶部写明用途与点击路径；支持 `--auto` 自动运行、`--shot` 自动截图。点击路径、运行与构建命令见 `demos/pascal/README.md`，编号台账见 `demos/pascal/LEDGER.md`。
 
@@ -146,7 +149,7 @@ $env:TTS_LF_PYTHON = '<Python>\python.exe'   # 可选：控制进程 Python，�
 
 - 仅 Windows x64 上实测；Linux/macOS/ARM 未验证。
 - 仅 Kokoro（sherpa-onnx CPU）一个后端；不包含其它 TTS 引擎。
-- 命令行 Demo 之外还提供 5 个 Lazarus + FPC（LCL）原生 GUI Demo（Studio / Presets / Batch / Voices / Diag），带真实窗口截图；详见 `demos/pascal/README.md`。
+- 命令行 Demo 之外还提供 8 个 Lazarus + FPC（LCL）原生 GUI Demo（5 个基础工作台 + 3 个本仓展示角色），带真实窗口截图；详见 `demos/pascal/README.md`。
 - 本项目不随 Git 分发模型权重和 LingoFuse 原生 DLL。
 
 ---

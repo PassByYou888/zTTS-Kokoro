@@ -12,7 +12,7 @@ interface
 uses
   SysUtils, Classes, Controls, Forms, StdCtrls, ExtCtrls, ComCtrls, Graphics, Dialogs,
   Z.Core, Z.PascalStrings, Z.UPascalStrings,
-  TTS.Types, TTS.Client, TTS.Service.Manager, TTSDemo.Kit, TTSGui.Core;
+  TTS.Types, TTS.Client, TTS.Service.Manager, TTSDemo.Kit, TTSGui.Core, TTSGui.Theme;
 
 var
   GDemoExitCode: Integer = 1;
@@ -20,6 +20,7 @@ var
 type
   TZTTSPresetsForm = class(TForm)
     PnlHeader: TPanel;
+    PaintBoxHeader: TPaintBox;
     LblTitle: TLabel;
     LblBadge: TLabel;
     LblPurpose: TLabel;
@@ -80,6 +81,7 @@ type
     procedure BtnPlayLastClick(Sender: TObject);
     procedure BtnFolderClick(Sender: TObject);
     procedure TrkSpeedChange(Sender: TObject);
+    procedure PaintBoxHeaderPaint(Sender: TObject);
     private
     procedure LoadPreset(Idx: Integer);
     procedure InitService;
@@ -100,23 +102,21 @@ implementation
 
 const
   CEngineId = 'kokoro';
-  CEngineTitle = 'Kokoro-82M v1.1 多语言（sherpa-onnx ONNX，CPU）— zTTS-Kokoro 独立版';
+  CEngineTitle = 'Kokoro';
   CRepoName = 'zTTS-Kokoro';
   CEngineShort = 'Kokoro';
-  CPresetNames: array[0..5] of string = (
-    '产品发布 / Product Launch',
-    '科技快讯 / Tech News',
-    '睡前故事 / Bedtime Story',
-    '短视频开场 / Short Video Hook',
-    '客服问候 / Customer Greeting',
-    '教学片段 / Teaching Snippet');
-  CPresetTexts: array[0..5] of string = (
-    'Introducing our next-generation voice assistant, where every idea speaks up.',
-    'Today in tech: our standalone speech service is live over LingoFuse.',
-    'Moonlight rested on the sill as the story began with goodnight.',
-    'Turn ideas into voice, and give every word a little warmth.',
-    'Welcome to our voice service. How may I help you today?',
-    'Let us learn one new sentence today, and say it out loud.');
+  CPresetNames: array[0..4] of string = (
+      '睡前故事 / Bedtime Tale',
+      '绘本开场 / Picture Book Open',
+      '课堂导读 / Classroom Read',
+      '短片旁白 / Short Narration',
+      '自然科普 / Nature Note');
+  CPresetTexts: array[0..4] of string = (
+      'The moon tucked the clouds in, and the little town fell asleep.',
+      'Open the cover slowly. A whole world is waiting inside.',
+      'Today we will meet a curious fox and learn three new words.',
+      'Every great journey starts with one small, brave step.',
+      'Beneath the garden, roots share water with the whole forest.');
 
 procedure TZTTSPresetsForm.FormCreate(Sender: TObject);
 var
@@ -165,7 +165,7 @@ procedure TZTTSPresetsForm.FormDestroy(Sender: TObject);
 begin
   if FWorker <> nil then FreeAndNil(FWorker);
   if FVoiceIds <> nil then FreeAndNil(FVoiceIds);
-  if FManager <> nil then
+  if (FManager <> nil) and (GetEnvironmentVariable('TTSGUI_KEEP_SERVICE') <> '1') then
     begin
       DisposeObject(FManager);
       FManager := nil;
@@ -184,7 +184,7 @@ end;
 procedure TZTTSPresetsForm.SetStatus(const S: string; AOk: Boolean);
 begin
   LblStatus.Caption := S;
-  if AOk then LblStatus.Font.Color := clGreen else LblStatus.Font.Color := clRed;
+  if AOk then LblStatus.Font.Color := 4891414 else LblStatus.Font.Color := 2500316;
   AddLog(S);
 end;
 
@@ -239,7 +239,7 @@ var
   C: TTTSClient;
 begin
   LblStatus.Caption := '正在查找或启动 ' + CRepoName + ' 服务...';
-  LblStatus.Font.Color := clNavy;
+  LblStatus.Font.Color := 4471327;
   if not TTSEnsureService(GuiExeDir, FEndpoint, FManager, FServiceMsg) then
     begin
       FServiceReady := False;
@@ -462,9 +462,9 @@ begin
   if FLastPath = '' then
     SetStatus('还没有可播放的 WAV。', False)
   else if PlayWav(FLastPath) then
-    AddLog('playing ' + FLastPath)
+    AddLog('playing ' + ExtractFileName(FLastPath))
   else
-    SetStatus('播放失败：' + FLastPath, False);
+    SetStatus('播放失败：' + ExtractFileName(FLastPath), False);
 end;
 
 procedure TZTTSPresetsForm.BtnFolderClick(Sender: TObject);
@@ -480,6 +480,12 @@ end;
 procedure TZTTSPresetsForm.TrkSpeedChange(Sender: TObject);
 begin
   LblSpeedVal.Caption := FormatFloat('0.00', TrkSpeed.Position / 100.0) + 'x';
+end;
+
+
+procedure TZTTSPresetsForm.PaintBoxHeaderPaint(Sender: TObject);
+begin
+  PaintTSHeader(PaintBoxHeader, C32(14, 116, 144), C32(21, 94, 117), C32(245, 158, 11), 0);
 end;
 
 end.

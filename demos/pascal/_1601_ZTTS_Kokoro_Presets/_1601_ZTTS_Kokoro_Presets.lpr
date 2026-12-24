@@ -1,5 +1,5 @@
 program _1601_ZTTS_Kokoro_Presets;
-{ _1601_ZTTS_Kokoro_Presets - zTTS-Kokoro Preset Generator (Lazarus + FPC + LCL).
+{ _1601_ZTTS_Kokoro_Presets - zTTS-Kokoro Presets (Lazarus + FPC + LCL).
   UI is defined in the paired .lfm design file; this program only boots it.
   Command line: --auto  --endpoint=ipc:tts  --shot=<png path> }
 {$mode objfpc}{$H+}
@@ -17,7 +17,7 @@ begin
   RequireDerivedFormResource := True;
   Application.Scaled := True;
   Application.Initialize;
-  Application.Title := 'zTTS-Kokoro Preset Generator';
+  Application.Title := 'Kokoro Storybook - Scene Cards';
   Application.CreateForm(TZTTSPresetsForm, ZTTSPresetsForm);
   Application.Run;
   ExitCode := GDemoExitCode;

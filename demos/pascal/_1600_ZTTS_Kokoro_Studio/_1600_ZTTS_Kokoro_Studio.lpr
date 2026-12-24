@@ -1,5 +1,5 @@
 program _1600_ZTTS_Kokoro_Studio;
-{ _1600_ZTTS_Kokoro_Studio - zTTS-Kokoro Voice Studio (Lazarus + FPC + LCL).
+{ _1600_ZTTS_Kokoro_Studio - zTTS-Kokoro Studio (Lazarus + FPC + LCL).
   UI is defined in the paired .lfm design file; this program only boots it.
   Command line: --auto  --endpoint=ipc:tts  --shot=<png path> }
 {$mode objfpc}{$H+}
@@ -17,7 +17,7 @@ begin
   RequireDerivedFormResource := True;
   Application.Scaled := True;
   Application.Initialize;
-  Application.Title := 'zTTS-Kokoro Voice Studio';
+  Application.Title := 'Kokoro Storybook - Story Voice Desk';
   Application.CreateForm(TZTTSStudioForm, ZTTSStudioForm);
   Application.Run;
   ExitCode := GDemoExitCode;
