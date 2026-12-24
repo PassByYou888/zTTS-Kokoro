@@ -52,7 +52,7 @@ $env:TTS_LF_PYTHON = '<Python>\python.exe'
 ## Scope and license
 
 - Verified only on Windows x64; Linux, macOS and ARM are untested.
-- Single backend only (Kokoro via sherpa-onnx CPU); CLI demo only, no GUI.
+- Single backend only (Kokoro via sherpa-onnx CPU); CLI demo plus five Lazarus + FPC (LCL) desktop GUI demos (Studio / Presets / Batch / Voices / Diag) with real window screenshots; see `demos/pascal/README.md`.
 - Project code and docs are Apache-2.0 (see `LICENSE`); third-party notices are in `THIRD_PARTY_NOTICES.md` and `LICENSES/`.
 
 ---
@@ -96,6 +96,18 @@ Classified by source files:
 - GPT (GPT-6.2 Sol): about ¥301 ($42.44)
 
 ---
+
+## Lazarus GUI demos (5)
+
+Besides the CLI self-test, this repository ships five Lazarus + FPC (LCL) native Windows GUI demos, all using the same LingoFuse `ipc:tts` protocol:
+
+- `_1600_ZTTS_Kokoro_Studio` (Speaker Studio): Single-sentence voice workbench: type text, choose a voice, drag the speed slider, then synthesize, play the WAV, or open the output folder.
+- `_1601_ZTTS_Kokoro_Presets` (Preset Generator): Six built-in dubbing scenes (Product Launch, Tech News, Bedtime Story, Short Video Hook, Customer Greeting, Teaching Snippet); switching a scene fills editable copy and generates in one click.
+- `_1602_ZTTS_Kokoro_Batch` (Batch Reader): Multi-line batch synthesis: each line becomes its own WAV; queue and log update live on the right.
+- `_1603_ZTTS_Kokoro_Voices` (Voice Preview Room): Lists all voices exposed by the engine (default marked) and previews each voice with details.
+- `_1604_ZTTS_Kokoro_Diag` (Service Diagnostics): Eight end-to-end checks against the repository LingoFuse service (service_ready, client_connect, ping, tts_info, engine_present, list_voices, synth_roundtrip, engine_ready).
+
+Every form is a real `.lfm` design file paired with `.pas` event/business code (no batch creation of standard controls in code), body text >= 12pt, and purpose plus click path are printed at the top of each window. Each program supports `--auto` and `--shot`. See `demos/pascal/README.md` for click paths, run/build commands and `demos/pascal/LEDGER.md` for the id ledger.
 
 ## About the author
 

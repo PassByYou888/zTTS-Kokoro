@@ -127,11 +127,23 @@ $env:TTS_LF_PYTHON = '<Python>\python.exe'   # 可选：控制进程 Python，�
 
 ---
 
+## Lazarus GUI 演示（5 个）
+
+除命令行 Demo 外，本仓库提供 5 个 Lazarus + FPC（LCL）原生 Windows GUI Demo，全部走统一的 LingoFuse `ipc:tts` 协议：
+
+- `_1600_ZTTS_Kokoro_Studio`（单句语音工作台）：在线单句语音合成工作台：输入文本、选择音色、拖动语速，点击合成并试听、播放、打开输出目录。
+- `_1601_ZTTS_Kokoro_Presets`（场景预设配音台）：6 个内置配音场景（产品发布、科技快讯、睡前故事、短视频开场、客服问候、教学片段），切换场景自动填充可编辑文案，一键生成。
+- `_1602_ZTTS_Kokoro_Batch`（批量朗读台）：多行批量合成：每行文本生成一个独立 WAV，右侧实时显示任务队列与日志。
+- `_1603_ZTTS_Kokoro_Voices`（音色试听室）：列出引擎全部可用音色（标记默认音色），逐个试听并显示音色/服务详情。
+- `_1604_ZTTS_Kokoro_Diag`（服务诊断台）：对仓库 LingoFuse 服务做 8 项端到端自检（service_ready、client_connect、ping、tts_info、engine_present、list_voices、synth_roundtrip、engine_ready）。
+
+全部窗体均为完整 `.lfm` 设计文件 + `.pas` 事件/业务代码成对实现（不在代码中批量创建标准控件），正文 >= 12pt，界面顶部写明用途与点击路径；支持 `--auto` 自动运行、`--shot` 自动截图。点击路径、运行与构建命令见 `demos/pascal/README.md`，编号台账见 `demos/pascal/LEDGER.md`。
+
 ## 已知范围
 
 - 仅 Windows x64 上实测；Linux/macOS/ARM 未验证。
 - 仅 Kokoro（sherpa-onnx CPU）一个后端；不包含其它 TTS 引擎。
-- 无图形界面；Demo 为命令行程序，没有 GUI 截图。
+- 命令行 Demo 之外还提供 5 个 Lazarus + FPC（LCL）原生 GUI Demo（Studio / Presets / Batch / Voices / Diag），带真实窗口截图；详见 `demos/pascal/README.md`。
 - 本项目不随 Git 分发模型权重和 LingoFuse 原生 DLL。
 
 ---
