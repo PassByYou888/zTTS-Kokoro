@@ -14,7 +14,7 @@ The zTTS series splits every TTS backend into an independently downloadable, run
 - Kokoro-82M v1.1 multilingual ONNX pack: 103 speakers, 24 kHz, Chinese/English/Japanese and more, CPU inference with no GPU required.
 - Standalone model downloader: `download_models.py` (Python standard library only) reads `config/models.json` and downloads 376 runtime files (406.8 MB) from `PassByYou888/tts-lf-kokoro`, with size verification, SHA256 verification and `.part` resume support.
 - Pascal client and CLI demo: `clients/pascal/` contains the Pascal units; `demos/pascal/_1510_ZTTS_Kokoro_CLI/ztTTS_Kokoro_demo_cli.lpr` is copied from `TTSPascal_Demo` and adapted into a 10-check single-backend self-test.
-- Verified on Windows x64: compiled with FPC 3.2.2; `_1510_ZTTS_Kokoro_CLI.exe --auto` returned 10/10 PASS on GPU 环境（CUDA）; a clean download from ModelScope verified 376/376 files with SHA256.
+- Verified on Windows x64: compiled with FPC 3.2.2; `_1510_ZTTS_Kokoro_CLI.exe --auto` returned 10/10 PASS on GPU environment (CUDA); a clean download from ModelScope verified 376/376 files with SHA256.
 
 ---
 
@@ -101,14 +101,14 @@ Classified by source files:
 
 Besides the CLI self-test, this repository ships eight Lazarus + FPC (LCL) native Windows GUI demos under the **Kokoro Storybook** theme, all using the same LingoFuse `TTS` / `ipc:tts` endpoint:
 
-- `_1600_ZTTS_Kokoro_Studio` (Story Voice Desk / 绘本朗读创作台): Single-sentence voice workbench
-- `_1601_ZTTS_Kokoro_Presets` (Scene Cards / 场景卡片架): Scene preset deck
-- `_1602_ZTTS_Kokoro_Batch` (Chapter Queue / 章节朗读队列): Batch reading queue
-- `_1603_ZTTS_Kokoro_Voices` (Narrator Casting / 旁白选角室): Voice audition room
-- `_1604_ZTTS_Kokoro_Diag` (Engine Health / 引擎体检站): Engine health station
-- `_1640_ZTTS_Kokoro_Story` (Storyboard Sequencer / 故事分镜台): Storyboard sequencer
-- `_1641_ZTTS_Kokoro_PhrasePad` (Phrase Palette / 台词积木板): Phrase palette
-- `_1642_ZTTS_Kokoro_Teleprompter` (Cue Prompter / 绘本提词器): Cue prompter
+- `_1600_ZTTS_Kokoro_Studio` (Story Voice Desk): Single-sentence voice workbench
+- `_1601_ZTTS_Kokoro_Presets` (Scene Cards): Scene preset deck
+- `_1602_ZTTS_Kokoro_Batch` (Chapter Queue): Batch reading queue
+- `_1603_ZTTS_Kokoro_Voices` (Narrator Casting): Voice audition room
+- `_1604_ZTTS_Kokoro_Diag` (Engine Health): Engine health station
+- `_1640_ZTTS_Kokoro_Story` (Storyboard Sequencer): Storyboard sequencer
+- `_1641_ZTTS_Kokoro_PhrasePad` (Phrase Palette): Phrase palette
+- `_1642_ZTTS_Kokoro_Teleprompter` (Cue Prompter): Cue prompter
 
 Every form is a real `.lfm` design file paired with `.pas` event/business code (no batch creation of standard controls in code), body text >= 12pt, and purpose plus click path are printed at the top of each window. Each program supports `--auto` and `--shot`. See `demos/pascal/README.md` for click paths, run/build commands and `demos/pascal/LEDGER.md` for the id ledger.
 
