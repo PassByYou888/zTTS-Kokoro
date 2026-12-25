@@ -18,7 +18,7 @@ zTTS-Kokoro 自有代码与文档（`tts_lf_service.py`、`src/ttslf/`、`client
 ## 3. 第三方运行依赖（未随仓库分发）
 
 - `sherpa-onnx==2.0.4`、`sherpa-onnx-core==2.0.4`（Apache-2.0，https://github.com/k2-fsa/sherpa-onnx ），`numpy==2.4.6`（BSD-3-Clause），`soundfile==0.14.0`（BSD-3-Clause），完整 19 项见 `requirements/engine-kokoro-py311.txt`。
-- Python、Lazarus/FPC、Z 系核心库（Z.Core 等）各自遵循其上游许可；本仓库不随 Git 分发 Z 系源码与 FPC 编译器。
+- Python、Lazarus/FPC、Z 系核心库（Z.Core 等）各自遵循其上游许可；Z 系核心库完整源码副本随仓库内嵌于 demos\pascal\zcore；本仓库不随 Git 分发 FPC 编译器。
 - PowerShell 脚本用于复制运行时与编译 Demo，仅依赖 Windows PowerShell。
 
 ## 4. 备注
