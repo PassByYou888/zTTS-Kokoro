@@ -1,5 +1,8 @@
 # 构建与运行（zTTS-Kokoro）
 
+> **Z 系核心库已内嵌**：完整的 Z 系核心库 Pascal 源码副本随仓库放在 `demos\pascal\zcore`；`-ZCoreDir` / `Z_CORE_DIR` 默认即指向该目录，无需再提供外部 Z 系路径。
+
+
 ## 已验证环境（L1 运行级）
 
 - 操作系统：Windows x64（Windows 11，GPU 环境（CUDA），2026-12-22）。
